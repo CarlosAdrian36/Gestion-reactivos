@@ -276,6 +276,7 @@ function irAEditar() {
                 </div>
               </div>
               <div class="flex gap-2">
+                aqui va otro boton
                 <button
                   v-if="mostrarEditar"
                   class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-base-300 text-xs font-medium text-base-content hover:bg-base-200 transition-colors cursor-pointer"
