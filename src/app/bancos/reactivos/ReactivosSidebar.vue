@@ -151,12 +151,6 @@ function fmtDate(iso: string): string {
                   :title="item.reactivo.esCompleto ? 'Completo' : 'Incompleto'"
                   class="text-[12px] shrink-0"
                 ></i>
-                <span
-                  v-if="item.reactivo.subTema.descripcion !== 'Sin SubTema'"
-                  class="text-xs font-medium text-base-content/60 bg-base-200 px-2 py-0.5 rounded-full"
-                >
-                  {{ item.reactivo.subTema.descripcion }}
-                </span>
               </span>
             </div>
             <p class="text-sm text-base-content/80 mb-2 leading-relaxed line-clamp-2">
