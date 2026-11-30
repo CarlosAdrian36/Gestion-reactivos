@@ -10,27 +10,24 @@ export interface NivelCognitivo {
   descripcion: string
 }
 
-export interface SubTema {
-  subTemaId: number
-  descripcion: string
-}
-
 export interface Reactivo {
   idReactivo: string
   tipoReactivoId: number
+  numeroEstrutucra: number
   version: number
   descripcion: string
   posicion: number
   posicionGrupo: number
   grupo: number
   esCompleto: boolean
+  esVariante: boolean
   fechaCreacion: string
   fechaModificacion: string
   creadoPor: Propietario
   modificadoPor: Propietario
   idioma: Idioma
   nivelCognitivo: NivelCognitivo
-  subTema: SubTema
+
   hallazgo: boolean
   estado: EstadoReactivo
 }

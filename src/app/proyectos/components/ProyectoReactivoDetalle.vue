@@ -167,6 +167,13 @@ function abrirEliminar() {
               <div v-if="mostrarAcciones" class="flex gap-2">
                 <button
                   class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-base-300 text-xs font-medium text-base-content hover:bg-base-200 transition-colors cursor-pointer"
+                  @click=""
+                >
+                  Hallazgoss
+                </button>
+
+                <button
+                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-base-300 text-xs font-medium text-base-content hover:bg-base-200 transition-colors cursor-pointer"
                   @click="irAEditar"
                 >
                   <i class="fa-regular fa-pen-to-square text-[14px]"></i>
