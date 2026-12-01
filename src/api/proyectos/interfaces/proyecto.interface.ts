@@ -24,12 +24,8 @@ export interface Hallazgo {
   descripcion: string
   fechaCreacion: string
   fechaModificacion: string
-  propietario: {
-    idCuenta: string
-    nombre: string
-    apellidoPaterno: string
-    apellidoMaterno: string
-  }
+  creadoPor: Propietario
+  modificadoPor: Propietario
   funcion: Funcion
 }
 

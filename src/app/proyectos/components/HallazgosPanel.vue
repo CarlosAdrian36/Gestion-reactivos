@@ -126,7 +126,7 @@ function clasesFuncion(nombre: string): string {
             >
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-user"></i>
-                {{ hallazgo.propietario.nombre }} {{ hallazgo.propietario.apellidoPaterno }}
+                {{ hallazgo.creadoPor.nombre }} {{ hallazgo.creadoPor.apellidoPaterno }}
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar"></i>
@@ -167,6 +167,10 @@ function clasesFuncion(nombre: string): string {
             class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-base-content/50"
           >
             <span>Reactivo: {{ hallazgo.idReactivo }}</span>
+            <span>
+              Modificado por: {{ hallazgo.modificadoPor.nombre }}
+              {{ hallazgo.modificadoPor.apellidoPaterno }}
+            </span>
             <span>Actualizado: {{ formatearFecha(hallazgo.fechaModificacion) }}</span>
           </div>
         </div>

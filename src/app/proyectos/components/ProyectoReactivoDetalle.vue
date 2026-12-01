@@ -3,17 +3,21 @@ import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useStorage } from '@vueuse/core'
+import { toast } from 'vue-sonner'
 import { useReactivos } from '@/api/bancos/composable/useReactivos'
 import { useTiposReactivo } from '@/api/bancos/composable/useTiposReactivo'
 import { useReactivoSeleccionadoStore } from '@/app/bancos/reactivos/useReactivoSeleccionado'
 import { useBancoNavigation } from '@/app/common/banco-navigation'
 import { useProyectoDetalle } from '@/api/proyectos/composable/useProyectoDetalle'
+import type { Hallazgo } from '@/api/proyectos/interfaces/proyecto.interface'
 import { IDIOMA_ORIGINAL, normalizarEtiquetaIdioma } from '@/app/proyectos/idiomas'
 import ReactivoContenido from '@/app/proyectos/components/ReactivoContenido.vue'
 import ReactivoTraduccion from '@/app/proyectos/components/ReactivoTraduccion.vue'
 import HallazgosSidebar from '@/app/proyectos/components/HallazgosSidebar.vue'
 import { hallazgosMock } from '@/app/proyectos/mocks/hallazgos.mock'
+import { useAuthStore } from '@/auth/store/auth.store'
 import { useModalStore } from '@/common/modals/store/modal.store'
+import AgregarHallazgoModal from '@/app/common/components/modals/agregarHallazgo.vue'
 import eliminarReactivo from '@/app/common/components/modals/eliminarReactivo.vue'
 
 const props = defineProps<{
@@ -56,11 +60,13 @@ const esIdiomaOriginal = computed(
 const { tipoPorId } = useTiposReactivo()
 
 const router = useRouter()
+const authStore = useAuthStore()
 const modal = useModalStore()
 
 // Los botones de Editar/Eliminar solo aplican al reactivo original.
 const mostrarAcciones = computed(() => !tieneVariosIdiomas.value || esIdiomaOriginal.value)
 const mostrarHallazgos = ref(false)
+const hallazgos = ref<Hallazgo[]>([...hallazgosMock])
 const ANCHO_MINIMO_HALLAZGOS = 280
 const ANCHO_MAXIMO_HALLAZGOS = 600
 const anchoHallazgosGuardado = useStorage('hallazgosSidebarWidth', 320)
@@ -81,6 +87,53 @@ function irAEditar() {
 
 function alternarHallazgos() {
   mostrarHallazgos.value = !mostrarHallazgos.value
+}
+
+function agregarHallazgoTemporal(datos: { titulo: string; descripcion: string }) {
+  const ahora = new Date().toISOString()
+  const usuario = authStore.user
+  const autor = usuario
+    ? {
+        idCuenta: usuario.nombreUsuario,
+        nombre: usuario.identidad.nombre,
+        apellidoPaterno: usuario.identidad.apellidoPaterno,
+        apellidoMaterno: usuario.identidad.apellidoMaterno,
+      }
+    : {
+        idCuenta: 'usuario-local',
+        nombre: 'Usuario',
+        apellidoPaterno: 'Actual',
+        apellidoMaterno: '',
+      }
+  const funcion = proyecto.value?.funciones?.[0] ?? { funcionId: 0, nombre: 'Equipo' }
+
+  const nuevoHallazgo: Hallazgo = {
+    hallazgoId: `hallazgo-temp-${Date.now()}`,
+    idProyecto: props.proyectoId,
+    idReactivo: selectedReactivo.value?.idReactivo ?? '',
+    nombre: datos.titulo,
+    descripcion: datos.descripcion,
+    fechaCreacion: ahora,
+    fechaModificacion: ahora,
+    creadoPor: autor,
+    modificadoPor: autor,
+    funcion,
+  }
+
+  hallazgos.value = [nuevoHallazgo, ...hallazgos.value]
+  toast.success('Hallazgo agregado temporalmente')
+}
+
+function abrirModalAgregarHallazgo() {
+  modal.openModal(
+    AgregarHallazgoModal,
+    { onGuardar: agregarHallazgoTemporal },
+    [
+      { label: 'Cancelar', variant: 'outline' },
+      { label: 'Guardar', variant: 'primary', type: 'submit' },
+    ],
+    'max-w-2xl',
+  )
 }
 
 function iniciarRedimensionamiento(event: PointerEvent) {
@@ -309,7 +362,11 @@ function abrirEliminar() {
           :inert="!mostrarHallazgos"
         >
           <div class="h-full w-full lg:w-(--hallazgos-sidebar-width)">
-            <HallazgosSidebar :hallazgos="hallazgosMock" @close="mostrarHallazgos = false" />
+            <HallazgosSidebar
+              :hallazgos="hallazgos"
+              @close="mostrarHallazgos = false"
+              @agregar-hallazgo="abrirModalAgregarHallazgo"
+            />
           </div>
         </aside>
       </div>
