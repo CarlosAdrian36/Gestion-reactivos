@@ -140,7 +140,7 @@ function formatearFecha(fecha: string): string {
               "
               aria-hidden="true"
             ></i>
-            Revisado
+            Atendido
           </button>
         </div>
 

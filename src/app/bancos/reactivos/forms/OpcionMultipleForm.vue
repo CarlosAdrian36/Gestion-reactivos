@@ -34,9 +34,7 @@ const opciones = ref<OpcionForm[]>(
         texto: r.respuesta,
         correcta: r.esCorrecta,
       }))
-    : [
-        { texto: '', correcta: false },
-      ],
+    : [{ texto: '', correcta: false }],
 )
 
 const opcionesSchema = z.array(
@@ -105,7 +103,6 @@ async function guardar() {
     props.respuestas?.map((r) => r.idRespuesta) ?? [],
   )
 }
-
 </script>
 
 <template>
@@ -135,7 +132,7 @@ async function guardar() {
 
       <div v-for="(opcion, index) in opciones" :key="index" class="flex items-center gap-3 mb-2">
         <label
-          class="btn btn-xs cursor-pointer select-none transition-colors shrink-0 min-w-20 justify-center"
+          class="btn btn-xs gap-1 cursor-pointer select-none transition-colors shrink-0 min-w-20 justify-center"
           :class="
             opcion.correcta
               ? 'btn-success text-success-content border-success'
@@ -148,6 +145,11 @@ async function guardar() {
             :checked="opcion.correcta"
             @change="seleccionarCorrecta(index)"
           />
+          <i
+            class="fa-regular"
+            :class="opcion.correcta ? 'fa-circle-check' : 'fa-circle'"
+            aria-hidden="true"
+          ></i>
           Correcta
         </label>
 
@@ -174,11 +176,7 @@ async function guardar() {
     </div>
 
     <div class="flex gap-3 pt-4">
-      <button
-        class="btn btn-primary"
-        :disabled="isGuardando || !pregunta.trim()"
-        @click="guardar"
-      >
+      <button class="btn btn-primary" :disabled="isGuardando || !pregunta.trim()" @click="guardar">
         <span v-if="isGuardando" class="loading loading-spinner"></span>
         {{ isGuardando ? 'Guardando...' : 'Guardar' }}
       </button>

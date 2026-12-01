@@ -39,7 +39,7 @@ const reactivoSchema = z.object({
     .refine(
       (respuestas) => respuestas.length === 0 || respuestas.some((respuesta) => respuesta.correcta),
       {
-      message: 'Debe haber exactamente 1 respuesta correcta',
+        message: 'Debe haber exactamente 1 respuesta correcta',
         path: [],
       },
     ),
@@ -311,9 +311,9 @@ async function guardarForm() {
                         @click="seleccionarCorrecta(rIndex, respIndex)"
                       >
                         <i
-                          :class="
-                            respuesta.correcta ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'
-                          "
+                          class="fa-regular"
+                          :class="respuesta.correcta ? 'fa-circle-check' : 'fa-circle'"
+                          aria-hidden="true"
                         ></i>
                         {{ respuesta.correcta ? 'Correcta' : 'Correcta' }}
                       </button>

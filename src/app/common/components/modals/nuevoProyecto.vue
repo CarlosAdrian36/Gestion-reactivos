@@ -60,12 +60,7 @@
             : 'border-base-300 bg-base-200/50'
         "
       >
-        <input
-          v-model="seleccionados"
-          type="checkbox"
-          class="hidden"
-          :value="opcion.idiomaId"
-        />
+        <input v-model="seleccionados" type="checkbox" class="hidden" :value="opcion.idiomaId" />
         <img :src="opcion.bandera" :alt="opcion.descripcion" class="w-8 h-6 object-contain" />
         <span class="flex-1 text-sm font-semibold">{{ opcion.descripcion }}</span>
         <span
@@ -147,8 +142,15 @@ const { handleSubmit, errors, defineField, setFieldError } = useForm({
   },
 })
 
-const [nombre, nombreAttrs] = defineField('nombre')
-const [descripcion, descripcionAttrs] = defineField('descripcion')
+const validarAlEnviar = {
+  validateOnBlur: false,
+  validateOnChange: false,
+  validateOnInput: false,
+  validateOnModelUpdate: false,
+}
+
+const [nombre, nombreAttrs] = defineField('nombre', validarAlEnviar)
+const [descripcion, descripcionAttrs] = defineField('descripcion', validarAlEnviar)
 
 const onSubmit = handleSubmit(async (values) => {
   const idiomasSeleccionados = opcionesIdiomas

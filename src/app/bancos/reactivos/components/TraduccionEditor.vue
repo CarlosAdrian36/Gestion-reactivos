@@ -200,7 +200,12 @@ async function guardar() {
                   : 'bg-base-300 text-base-content/60'
               "
             >
-              {{ respuesta.esCorrecta ? '✓' : String.fromCharCode(65 + i) }}
+              <i
+                v-if="respuesta.esCorrecta"
+                class="fa-regular fa-circle-check text-xs"
+                aria-hidden="true"
+              ></i>
+              <template v-else>{{ String.fromCharCode(65 + i) }}</template>
             </span>
             <span class="text-xs font-semibold uppercase tracking-wider text-base-content/50">
               Opción {{ String.fromCharCode(65 + i) }}

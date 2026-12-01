@@ -116,7 +116,12 @@ function getRespuestasReactivo(idReactivo: string): Respuesta[] {
                           : 'bg-base-300 text-base-content/60'
                       "
                     >
-                      {{ r.esCorrecta ? '✓' : String.fromCharCode(65 + i) }}
+                      <i
+                        v-if="r.esCorrecta"
+                        class="fa-regular fa-circle-check text-xs"
+                        aria-hidden="true"
+                      ></i>
+                      <template v-else>{{ String.fromCharCode(65 + i) }}</template>
                     </span>
                     <span
                       class="fr-view min-w-0 flex-1 wrap-anywhere [&_p]:m-0"
