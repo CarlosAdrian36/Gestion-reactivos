@@ -68,7 +68,7 @@ const displayedToken = computed(() => {
         <div
           class="size-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center"
         >
-          <i class="fa-solid fa-building-columns text-lg"></i>
+          <img src="/src/assets/logos/nx-logo-N.png" alt="Logo" class="h-6 w-6" />
         </div>
 
         <div class="hidden sm:block">
