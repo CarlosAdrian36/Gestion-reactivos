@@ -5,6 +5,7 @@ import { useRespuestas } from '@/api/bancos/composable/useRespuestas'
 import TraduccionEditor from '@/app/bancos/reactivos/components/TraduccionEditor.vue'
 import ReactivoContenido from '@/app/proyectos/components/ReactivoContenido.vue'
 import { useModalStore } from '@/common/modals/store/modal.store'
+import { useAuthStore } from '@/auth/store/auth.store'
 import eliminarReactivo from '@/app/common/components/modals/eliminarReactivo.vue'
 import type { Reactivo } from '@/api/bancos/interfaces/reactivo.interface'
 
@@ -38,6 +39,7 @@ const { data: respuestasTraducidas } = useRespuestas(
 
 // Alterna entre ver la traducción y mostrar el editor para crearla/actualizarla.
 const traduciendo = ref(false)
+const authStore = useAuthStore()
 
 // Traducción existente (para el modo actualizar del editor).
 const traduccionActual = computed(() => {
@@ -52,7 +54,7 @@ const traduccionActual = computed(() => {
 const modal = useModalStore()
 
 function abrirEliminar() {
-  if (!traduccion.value) return
+  if (!traduccion.value || authStore.esAdministrador) return
   modal.openModal(
     eliminarReactivo,
     {
@@ -66,11 +68,16 @@ function abrirEliminar() {
     ],
   )
 }
+
+function abrirEditorTraduccion() {
+  if (authStore.esAdministrador) return
+  traduciendo.value = true
+}
 </script>
 
 <template>
   <TraduccionEditor
-    v-if="traduciendo"
+    v-if="traduciendo && !authStore.esAdministrador"
     :banco-id="props.proyectoId"
     :reactivo="props.reactivo"
     :idioma="props.idioma"
@@ -100,7 +107,12 @@ function abrirEliminar() {
       <i class="fa-regular fa-language me-2"></i>
       Este reactivo no tiene traducción en {{ props.idioma }}.
     </p>
-    <button type="button" class="btn btn-warning btn-sm gap-2" @click="traduciendo = true">
+    <button
+      v-if="!authStore.esAdministrador"
+      type="button"
+      class="btn btn-warning btn-sm gap-2"
+      @click="abrirEditorTraduccion"
+    >
       <i class="fa-regular fa-language"></i>
       Traducir
     </button>
@@ -117,13 +129,15 @@ function abrirEliminar() {
       </h3>
       <div class="flex gap-2">
         <button
+          v-if="!authStore.esAdministrador"
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-warning text-xs font-medium text-warning hover:bg-warning/10 transition-colors cursor-pointer"
-          @click="traduciendo = true"
+          @click="abrirEditorTraduccion"
         >
           <i class="fa-regular fa-language text-[14px]"></i>
           Traducir
         </button>
         <button
+          v-if="!authStore.esAdministrador"
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-error text-error-content text-xs font-bold hover:bg-primary-dark transition-colors shadow-sm cursor-pointer"
           @click="abrirEliminar"
         >

@@ -232,7 +232,12 @@ watch(temaOscuro, (val) => {
               <i class="fa-regular fa-right-from-bracket text-lg"></i>
             </button>
             <div
-              class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-content font-bold text-xs shadow-sm cursor-pointer transition-transform hover:scale-105 overflow-hidden leading-none"
+              class="flex size-9 shrink-0 items-center justify-center rounded-full font-bold text-xs shadow-sm cursor-pointer transition-transform hover:scale-105 overflow-hidden leading-none"
+              :class="
+                authStore.esDocente
+                  ? 'bg-warning text-warning-content'
+                  : 'bg-primary text-primary-content'
+              "
               @click="router.push({ name: 'perfil' })"
             >
               {{ initials }}

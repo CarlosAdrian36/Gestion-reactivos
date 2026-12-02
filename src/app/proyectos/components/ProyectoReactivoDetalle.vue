@@ -64,6 +64,13 @@ const modal = useModalStore()
 
 // Los botones de Editar/Eliminar solo aplican al reactivo original.
 const mostrarAcciones = computed(() => !tieneVariosIdiomas.value || esIdiomaOriginal.value)
+const puedeEditarReactivo = computed(
+  () =>
+    authStore.esDocente &&
+    (props.proyecto?.funciones ?? []).some(
+      (funcion) => funcion.nombre.trim().toLocaleLowerCase('es-MX') === 'elaborador',
+    ),
+)
 const mostrarHallazgos = ref(false)
 const hallazgos = ref<Hallazgo[]>([...hallazgosMock])
 const ANCHO_MINIMO_HALLAZGOS = 280
@@ -165,7 +172,7 @@ function ajustarAnchoHallazgos(cambio: number) {
 }
 
 function abrirEliminar() {
-  if (!selectedReactivo.value) return
+  if (!selectedReactivo.value || authStore.esAdministrador) return
   modal.openModal(
     eliminarReactivo,
     { bancoId: props.proyectoId, reactivo: selectedReactivo.value },
@@ -287,6 +294,7 @@ function abrirEliminar() {
                   </button>
 
                   <button
+                    v-if="puedeEditarReactivo"
                     class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-base-300 text-xs font-medium text-base-content hover:bg-base-200 transition-colors cursor-pointer"
                     @click="irAEditar"
                   >
@@ -294,6 +302,7 @@ function abrirEliminar() {
                     Editar
                   </button>
                   <button
+                    v-if="!authStore.esAdministrador"
                     class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-error text-error-content text-xs font-bold hover:bg-primary-dark transition-colors shadow-sm cursor-pointer"
                     @click="abrirEliminar"
                   >

@@ -8,6 +8,7 @@ import { useTiposReactivo } from '@/api/bancos/composable/useTiposReactivo'
 import { useInstruccionesGrupos } from '@/api/bancos/composable/useInstruccionesGrupos'
 import { useBancoNavigation } from '@/app/common/banco-navigation'
 import { useSidebarStore } from '@/app/common/store/ui/sidebarStore'
+import { useAuthStore } from '@/auth/store/auth.store'
 import { storeToRefs } from 'pinia'
 import { stripHtmlToText } from '@/utils/html'
 import { construirItemsListado, type DisplayGrupo, type DisplayItem } from './listado-reactivos'
@@ -41,6 +42,7 @@ function seleccionarGrupo(item: DisplayGrupo) {
 }
 
 const uiSidebar = useSidebarStore()
+const authStore = useAuthStore()
 const { reactivosOpen: abierto } = storeToRefs(uiSidebar)
 const { data: reactivos, isLoading } = useReactivos(bancoId)
 const tieneGruposRelacionales = computed(() =>
@@ -48,8 +50,18 @@ const tieneGruposRelacionales = computed(() =>
 )
 const { data: instrucciones } = useInstruccionesGrupos(bancoId, tieneGruposRelacionales)
 const sidebarStore = useReactivoSeleccionadoStore()
-const { selectedReactivo } = storeToRefs(sidebarStore)
+const { selectedReactivo, funcionesAsignadas } = storeToRefs(sidebarStore)
 const { select } = sidebarStore
+
+const esProyecto = computed(() => route.meta.contexto === 'proyectos')
+
+const esElaborador = computed(() =>
+  funcionesAsignadas.value.some((funcion) => funcion.nombre.trim().toLowerCase() === 'elaborador'),
+)
+
+const puedeCrearReactivo = computed(
+  () => !esProyecto.value || (authStore.esDocente && esElaborador.value),
+)
 
 const itemsParaMostrar = computed<DisplayItem[]>(() =>
   construirItemsListado(reactivos.value ?? [], instrucciones.value ?? []),
@@ -259,7 +271,11 @@ function fmtDate(iso: string): string {
     </div>
 
     <!-- Fixed bottom button -->
-    <div class="p-3 border-t border-base-300" :class="abierto ? 'block' : 'hidden'">
+    <div
+      v-if="puedeCrearReactivo"
+      class="p-3 border-t border-base-300"
+      :class="abierto ? 'block' : 'hidden'"
+    >
       <button
         @click="irACrear"
         class="w-full flex items-center justify-center gap-2 py-2.5 bg-primary text-primary-content text-sm font-bold hover:bg-primary-dark transition-colors cursor-pointer hover:scale-102 overflow-hidden leading-none"

@@ -5,6 +5,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/auth/store/auth.store'
 import { AuthStatus } from '@/auth/interface/auth-status.enum'
 import { useReactivoSeleccionadoStore } from '@/app/bancos/reactivos/useReactivoSeleccionado'
+import { queryClient } from '@/api/queryClient'
+import { getProyectoDetalleAction } from '@/api/proyectos/actions/get-proyecto-detalle.action'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -48,7 +50,6 @@ const router = createRouter({
           name: 'perfil',
           component: () => import('@/app/views/perfil.vue'),
         },
-
       ],
     },
   ],
@@ -75,6 +76,42 @@ router.beforeEach(async (to, from, next) => {
 
     if (authStore.authStatus === AuthStatus.NotAuthenticated) {
       next({ name: 'login' })
+      return
+    }
+  }
+
+  if (to.meta.requiereElaboradorProyecto === true) {
+    if (!authStore.user) {
+      await authStore.loadUserProfile()
+    }
+
+    if (!authStore.user || !authStore.esDocente || !authStore.esOrganizacionProyectos) {
+      next({ name: 'notFound' })
+      return
+    }
+
+    const proyectoId = String(to.params.id ?? '')
+    if (!proyectoId) {
+      next({ name: 'notFound' })
+      return
+    }
+
+    try {
+      const proyecto = await queryClient.fetchQuery({
+        queryKey: ['proyecto', proyectoId],
+        queryFn: () => getProyectoDetalleAction(proyectoId),
+        staleTime: 1000 * 60,
+      })
+      const esElaborador = proyecto.funciones.some(
+        (funcion) => funcion.nombre.trim().toLocaleLowerCase('es-MX') === 'elaborador',
+      )
+
+      if (!esElaborador) {
+        next({ name: 'notFound' })
+        return
+      }
+    } catch {
+      next({ name: 'notFound' })
       return
     }
   }
