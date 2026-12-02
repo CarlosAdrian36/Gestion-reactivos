@@ -18,6 +18,7 @@ const modal = useModalStore()
 const authStore = useAuthStore()
 
 function abrirModalProyecto() {
+  if (!authStore.esAdministrador) return
   modal.openModal(NuevoProyecto, {}, [
     { label: 'Cerrar', variant: 'outline' },
     { label: 'Guardar', variant: 'primary', type: 'submit' },
@@ -180,7 +181,7 @@ function getClaseFila(proyecto: BancoProyecto): string {
           Administra bancos de reactivos con flujos de trabajo
         </p>
       </div>
-      <div class="flex items-center gap-2">
+      <div v-if="authStore.esAdministrador" class="flex items-center gap-2">
         <button class="btn btn-primary" @click="abrirModalProyecto">
           <i class="fa-regular fa-plus"></i>
           Crear

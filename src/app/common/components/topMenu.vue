@@ -41,12 +41,31 @@ const displayedToken = computed(() => {
 
 <template>
   <header
-    class="navbar bg-base-100 border-b border-base-300 px-4 lg:px-6 sticky top-0 z-50 backdrop-blur"
+    class="navbar min-h-16 bg-base-100 border-b border-base-300 p-0 sticky top-0 z-50 backdrop-blur items-stretch"
   >
-    <!-- LEFT -->
-    <div class="navbar-start gap-3">
+    <!-- BRAND (alineado al ancho del sidebar de navegación) -->
+    <div
+      class="shrink-0 flex items-center justify-center border-r border-primary/10 transition-all duration-300 cursor-pointer"
+      :class="sidebar.isOpen ? 'w-64 px-4 gap-3' : 'w-16'"
+      @click="sidebar.toggleSidebar()"
+    >
+      <div
+        class="size-10 shrink-0 rounded-2xl bg-primary/10 text-primary flex items-center justify-center"
+      >
+        <img src="/src/assets/logos/nx-logo-N.png" alt="Logo" class="h-6 w-6" />
+      </div>
+
+      <div v-if="sidebar.isOpen" class="hidden sm:block min-w-0">
+        <h1 class="text-lg font-bold leading-none truncate">Banco Reactivos</h1>
+
+        <p class="text-xs text-base-content/60 truncate">Sistema de gestión</p>
+      </div>
+    </div>
+
+    <!-- RESTO DEL TOP MENU -->
+    <div class="flex flex-1 items-center gap-3 px-4 lg:px-6">
       <!-- MOBILE MENU -->
-      <button class="btn btn-ghost btn-circle lg:hidden">
+      <button class="btn btn-ghost btn-circle lg:hidden" @click="sidebar.toggleSidebar()">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           class="h-5 w-5"
@@ -63,55 +82,24 @@ const displayedToken = computed(() => {
         </svg>
       </button>
 
-      <!-- BRAND (click to toggle nav sidebar) -->
-      <div class="flex items-center gap-3 cursor-pointer" @click="sidebar.toggleSidebar()">
-        <div
-          class="size-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center"
+      <div class="flex flex-col py-1">
+        <span class="mb-1 text-xs font-semibold uppercase tracking-wide text-base-content/60">
+          Token
+        </span>
+
+        <button
+          @click="copyToken"
+          :title="authStore.token"
+          class="btn btn-sm h-10 w-82 justify-between border border-base-300 bg-base-100"
         >
-          <img src="/src/assets/logos/nx-logo-N.png" alt="Logo" class="h-6 w-6" />
-        </div>
+          <SlotText :text="copied ? '¡Copiado!' : displayedToken" class="font-mono text-xs" />
+          <label class="swap swap-rotate" :class="{ 'swap-active': copied }">
+            <i class="swap-off fa-regular fa-copy text-sm"></i>
 
-        <div class="hidden sm:block">
-          <h1 class="text-lg font-bold leading-none">Banco Reactivos</h1>
-
-          <p class="text-xs text-base-content/60">Sistema de gestión</p>
-        </div>
+            <i class="swap-on fa-regular fa-circle-check text-success text-sm"></i>
+          </label>
+        </button>
       </div>
-      <!-- <span class="countdown font-mono text-4xl">
-        <span
-          :style="{ '--value': authStore.minutes, '--digits': 2 }"
-          aria-live="polite"
-          aria-label="minutos"
-          >{{ authStore.minutes }}</span
-        >
-      </span>
-      :
-      <span class="countdown font-mono text-4xl">
-        <span
-          :style="{ '--value': authStore.seconds, '--digits': 2 }"
-          aria-live="polite"
-          aria-label="segundos"
-          >{{ authStore.seconds }}</span
-        >
-      </span> -->
-    </div>
-    <div class="ml-6 flex flex-col">
-      <span class="mb-1 text-xs font-semibold uppercase tracking-wide text-base-content/60">
-        Token
-      </span>
-
-      <button
-        @click="copyToken"
-        :title="authStore.token"
-        class="btn btn-sm h-10 w-82 justify-between border border-base-300 bg-base-100"
-      >
-        <SlotText :text="copied ? '¡Copiado!' : displayedToken" class="font-mono text-xs" />
-        <label class="swap swap-rotate" :class="{ 'swap-active': copied }">
-          <i class="swap-off fa-regular fa-copy text-sm"></i>
-
-          <i class="swap-on fa-regular fa-circle-check text-success text-sm"></i>
-        </label>
-      </button>
     </div>
 
     <!-- <div class="navbar-end gap-2">
