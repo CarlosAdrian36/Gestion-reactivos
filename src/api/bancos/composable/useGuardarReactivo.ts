@@ -146,6 +146,7 @@ export function useGuardarReactivo(bancoId: string, tipoReactivoId: number, idRe
     descripcion: string,
     opciones?: OpcionForm[],
     idsActuales: string[] = [],
+    numeroEstructura = 1,
   ): Promise<boolean> => {
     const descripcionLimpia = descripcion.trim()
     if (!descripcionLimpia) {
@@ -159,6 +160,7 @@ export function useGuardarReactivo(bancoId: string, tipoReactivoId: number, idRe
         await actualizarReactivoAction(bancoId, idReactivo, {
           tipoReactivoId,
           descripcion,
+          numeroEstructura,
         })
 
         if (opciones) {
@@ -175,6 +177,7 @@ export function useGuardarReactivo(bancoId: string, tipoReactivoId: number, idRe
           nivelCognitivoId: 1,
           subTemaId: 1,
           tipoReactivoId,
+          numeroEstructura,
           descripcion,
         })
         const nuevoIdReactivo = respuestaCreacion.reactivo.idReactivo

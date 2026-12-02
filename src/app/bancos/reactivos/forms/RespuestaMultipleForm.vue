@@ -11,6 +11,8 @@ import {
 } from '@/api/bancos/composable/useGuardarReactivo'
 import type { Reactivo } from '@/api/bancos/interfaces/reactivo.interface'
 import type { Respuesta } from '@/api/bancos/interfaces/respuesta.interface'
+import CampoNumeroEstructura from './CampoNumeroEstructura.vue'
+import { useEstructuraProyecto } from '@/app/bancos/composable/useEstructuraProyecto'
 import { opcionConfig, preguntaConfig } from './froalaConfig'
 
 const props = defineProps<{
@@ -25,6 +27,8 @@ const { isGuardando, guardarTodo } = useGuardarReactivo(
   TIPO_REACTIVO.respuestaMultiple,
   props.reactivo?.idReactivo,
 )
+const { esProyecto, etiquetaEstructura } = useEstructuraProyecto()
+const numeroEstructura = ref(props.reactivo?.numeroEstructura ?? 1)
 
 const pregunta = ref(props.reactivo?.descripcion ?? '')
 const opciones = ref<OpcionForm[]>(
@@ -91,6 +95,7 @@ async function guardar() {
       correcta: o.correcta,
     })),
     props.respuestas?.map((r) => r.idRespuesta) ?? [],
+    numeroEstructura.value,
   )
 }
 </script>
@@ -103,6 +108,12 @@ async function guardar() {
       <label class="label font-semibold">Pregunta</label>
       <FroalaEditor v-model="pregunta" :config="preguntaConfig" />
     </div>
+
+    <CampoNumeroEstructura
+      v-if="esProyecto"
+      v-model:numero-estructura="numeroEstructura"
+      :etiqueta="etiquetaEstructura"
+    />
 
     <div>
       <div class="flex items-center justify-between mb-2">

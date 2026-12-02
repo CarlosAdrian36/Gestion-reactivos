@@ -4,7 +4,7 @@ import { isAxiosError } from 'axios'
 export const actualizarReactivoAction = async (
   bancoId: string,
   idReactivo: string,
-  body: { tipoReactivoId: number; descripcion: string },
+  body: { tipoReactivoId: number; descripcion: string; numeroEstructura?: number },
   idioma?: string,
 ): Promise<{ reactivoActualizado: boolean }> => {
   try {

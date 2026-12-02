@@ -12,7 +12,7 @@ export const getRespuestasAction = async (
       `/bancos/${idBanco}/reactivos/${idReactivo}/respuestas`,
       idioma ? { headers: { Idioma: idioma } } : undefined,
     )
-    return data.respuestas
+    return [...data.respuestas].sort((a, b) => a.posicion - b.posicion)
   } catch (error) {
     if (isAxiosError(error)) {
       throw new Error(

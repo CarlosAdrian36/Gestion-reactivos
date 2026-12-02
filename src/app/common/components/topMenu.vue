@@ -65,7 +65,7 @@ const displayedToken = computed(() => {
     <!-- RESTO DEL TOP MENU -->
     <div class="flex flex-1 items-center gap-3 px-4 lg:px-6">
       <!-- MOBILE MENU -->
-      <button class="btn btn-ghost btn-circle lg:hidden" @click="sidebar.toggleSidebar()">
+      <!-- <button class="btn btn-ghost btn-circle lg:hidden" @click="sidebar.toggleSidebar()">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           class="h-5 w-5"
@@ -80,7 +80,7 @@ const displayedToken = computed(() => {
             d="M4 6h16M4 12h8m-8 6h16"
           />
         </svg>
-      </button>
+      </button> -->
 
       <div class="flex flex-col py-1">
         <span class="mb-1 text-xs font-semibold uppercase tracking-wide text-base-content/60">

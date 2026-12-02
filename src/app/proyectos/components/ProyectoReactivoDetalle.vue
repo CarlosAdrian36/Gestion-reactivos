@@ -229,6 +229,13 @@ function abrirEliminar() {
                     <span>
                       {{ tipoPorId(selectedReactivo.tipoReactivoId)?.nombre ?? 'Unknown' }}
                     </span>
+                    <template v-if="proyecto?.tipoEstructura?.nombre">
+                      <span class="w-1 h-1 rounded-full bg-base-300"></span>
+                      <span class="badge badge-info badge-outline badge-sm">
+                        {{ proyecto.tipoEstructura.nombre }} ·
+                        {{ selectedReactivo.numeroEstructura }}
+                      </span>
+                    </template>
                     <span class="w-1 h-1 rounded-full bg-base-300"></span>
                     <span
                       class="flex items-center gap-1"

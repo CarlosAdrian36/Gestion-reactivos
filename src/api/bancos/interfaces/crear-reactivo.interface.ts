@@ -3,6 +3,7 @@ export interface CrearReactivoRequest {
   nivelCognitivoId: number
   subTemaId: number
   tipoReactivoId: number
+  numeroEstructura: number
   descripcion: string
   idGrupo?: number | null
 }

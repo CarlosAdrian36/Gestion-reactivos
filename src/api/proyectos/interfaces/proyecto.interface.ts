@@ -1,4 +1,5 @@
 import type { Propietario } from '@/api/bancos/interfaces/banco.interface'
+import type { TipoEstructuraDTO } from '@/api/bancos/interfaces/tipo-estructura.interface'
 
 export interface Estado {
   estadoId: number
@@ -42,6 +43,7 @@ export interface BancoProyecto {
   estado: Estado
   fases: Fase[]
   funciones: Funcion[]
+  tipoEstructura: TipoEstructuraDTO
   nombre: string
   descripcion: string
   fechaCreacion: string
@@ -66,6 +68,7 @@ export interface ProyectosResponse {
 export interface UpdateProyectoRequest {
   nombre: string
   descripcion: string
+  tipoEstructuraId?: number | string | null
   idiomas?: string[] | null
   notificaciones?: boolean | null
   fechaEntrega?: string | null

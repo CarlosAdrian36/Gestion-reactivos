@@ -48,6 +48,33 @@
   </div>
 
   <div class="pb-4">
+    <p class="text-sm font-semibold text-neutral-600 mb-2">Tipo de estructura</p>
+    <div class="w-full">
+      <select
+        v-model="tipoEstructuraId"
+        v-bind="tipoEstructuraIdAttrs"
+        class="select select-bordered w-full"
+        :class="{ 'select-error': errors.tipoEstructuraId }"
+        :disabled="isLoadingEstructuras"
+      >
+        <option value="" disabled>
+          {{ isLoadingEstructuras ? 'Cargando...' : 'Selecciona una opción' }}
+        </option>
+        <option
+          v-for="estructura in tiposEstructuras"
+          :key="estructura.tipoEstructuraId"
+          :value="String(estructura.tipoEstructuraId)"
+        >
+          {{ estructura.nombre }}
+        </option>
+      </select>
+      <p v-if="errors.tipoEstructuraId" class="text-error text-sm mt-1">
+        {{ errors.tipoEstructuraId }}
+      </p>
+    </div>
+  </div>
+
+  <div class="pb-4">
     <p class="text-sm font-semibold text-neutral-600 mb-2">Idiomas del proyecto</p>
     <div class="grid grid-cols-2 gap-3">
       <label
@@ -92,6 +119,7 @@ import {
   createProyectoAction,
   type CreateProyectoRequest,
 } from '@/api/proyectos/actions/create-proyecto.action'
+import { useTiposEstructuras } from '@/api/bancos/composable/useTiposEstructuras'
 import { useModalStore } from '@/common/modals/store/modal.store'
 
 import banderaUs from '@/assets/banderas/us.png'
@@ -99,6 +127,7 @@ import banderaFr from '@/assets/banderas/fr.png'
 
 const modal = useModalStore()
 const queryClient = useQueryClient()
+const { data: tiposEstructuras, isLoading: isLoadingEstructuras } = useTiposEstructuras()
 
 interface OpcionIdioma {
   idiomaId: number
@@ -132,6 +161,7 @@ const proyectoSchema = z.object({
       message: 'El nombre no puede comenzar ni terminar con un punto.',
     }),
   descripcion: z.string().trim().optional(),
+  tipoEstructuraId: z.string().min(1, 'Selecciona un tipo de estructura'),
 })
 
 const { handleSubmit, errors, defineField, setFieldError } = useForm({
@@ -139,6 +169,7 @@ const { handleSubmit, errors, defineField, setFieldError } = useForm({
   initialValues: {
     nombre: '',
     descripcion: '',
+    tipoEstructuraId: '',
   },
 })
 
@@ -151,6 +182,7 @@ const validarAlEnviar = {
 
 const [nombre, nombreAttrs] = defineField('nombre', validarAlEnviar)
 const [descripcion, descripcionAttrs] = defineField('descripcion', validarAlEnviar)
+const [tipoEstructuraId, tipoEstructuraIdAttrs] = defineField('tipoEstructuraId', validarAlEnviar)
 
 const onSubmit = handleSubmit(async (values) => {
   const idiomasSeleccionados = opcionesIdiomas
@@ -160,6 +192,7 @@ const onSubmit = handleSubmit(async (values) => {
   const proyecto: CreateProyectoRequest = {
     nombre: values.nombre,
     descripcion: values.descripcion,
+    tipoEstructuraId: values.tipoEstructuraId,
     ...(idiomasSeleccionados.length > 0 && { idiomas: idiomasSeleccionados }),
   }
 

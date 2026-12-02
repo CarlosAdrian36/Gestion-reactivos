@@ -13,7 +13,7 @@ export interface NivelCognitivo {
 export interface Reactivo {
   idReactivo: string
   tipoReactivoId: number
-  numeroEstrutucra: number
+  numeroEstructura: number
   version: number
   descripcion: string
   posicion: number

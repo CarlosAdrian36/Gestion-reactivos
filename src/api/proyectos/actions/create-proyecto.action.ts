@@ -5,6 +5,7 @@ export interface CreateProyectoRequest {
   nombre: string
   descripcion?: string
   idiomas?: string[] // etiquetas: 'es_MX', 'en_US', 'fr_FR'
+  tipoEstructuraId?: number | string | null
 }
 
 interface CrearBancoProyectoResponse {
