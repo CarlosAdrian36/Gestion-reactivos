@@ -8,8 +8,7 @@ import { useReactivos } from '@/api/bancos/composable/useReactivos'
 import { useTiposReactivo } from '@/api/bancos/composable/useTiposReactivo'
 import { useReactivoSeleccionadoStore } from '@/app/bancos/reactivos/useReactivoSeleccionado'
 import { useBancoNavigation } from '@/app/common/banco-navigation'
-import { useProyectoDetalle } from '@/api/proyectos/composable/useProyectoDetalle'
-import type { Hallazgo } from '@/api/proyectos/interfaces/proyecto.interface'
+import type { Hallazgo, ProyectoDetalle } from '@/api/proyectos/interfaces/proyecto.interface'
 import { IDIOMA_ORIGINAL, normalizarEtiquetaIdioma } from '@/app/proyectos/idiomas'
 import ReactivoContenido from '@/app/proyectos/components/ReactivoContenido.vue'
 import ReactivoTraduccion from '@/app/proyectos/components/ReactivoTraduccion.vue'
@@ -22,9 +21,9 @@ import eliminarReactivo from '@/app/common/components/modals/eliminarReactivo.vu
 
 const props = defineProps<{
   proyectoId: string
+  proyecto?: ProyectoDetalle
 }>()
 
-const { data: proyecto } = useProyectoDetalle(() => props.proyectoId)
 const { routeNames } = useBancoNavigation()
 const store = useReactivoSeleccionadoStore()
 const { selectedReactivo } = storeToRefs(store)
@@ -41,7 +40,7 @@ watch(reactivos, (lista) => {
 // Idioma activo: arranca en el original (es_MX) cuando cargan los idiomas.
 const idiomaActivo = ref('')
 watch(
-  () => proyecto.value?.idiomas,
+  () => props.proyecto?.idiomas,
   (idiomas) => {
     if (idiomas && !idiomas.some((i) => i.etiqueta === idiomaActivo.value)) {
       const original = idiomas.find((i) => normalizarEtiquetaIdioma(i.etiqueta) === IDIOMA_ORIGINAL)
@@ -51,7 +50,7 @@ watch(
   { immediate: true },
 )
 
-const tieneVariosIdiomas = computed(() => (proyecto.value?.idiomas?.length ?? 0) > 1)
+const tieneVariosIdiomas = computed(() => (props.proyecto?.idiomas?.length ?? 0) > 1)
 
 const esIdiomaOriginal = computed(
   () => normalizarEtiquetaIdioma(idiomaActivo.value) === IDIOMA_ORIGINAL,
@@ -105,7 +104,7 @@ function agregarHallazgoTemporal(datos: { titulo: string; descripcion: string })
         apellidoPaterno: 'Actual',
         apellidoMaterno: '',
       }
-  const funcion = proyecto.value?.funciones?.[0] ?? { funcionId: 0, nombre: 'Equipo' }
+  const funcion = props.proyecto?.funciones?.[0] ?? { funcionId: 0, nombre: 'Equipo' }
 
   const nuevoHallazgo: Hallazgo = {
     hallazgoId: `hallazgo-temp-${Date.now()}`,
@@ -301,7 +300,7 @@ function abrirEliminar() {
             <!-- Pestañas de idiomas (solo si hay más de uno) -->
             <div v-if="tieneVariosIdiomas" class="tabs tabs-lift px-8 pt-4">
               <button
-                v-for="idioma in proyecto?.idiomas"
+                v-for="idioma in props.proyecto?.idiomas"
                 :key="idioma.etiqueta"
                 type="button"
                 class="tab"
