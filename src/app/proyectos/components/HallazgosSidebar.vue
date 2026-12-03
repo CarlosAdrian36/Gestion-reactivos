@@ -33,8 +33,27 @@ function alternarRevisado(id: string | number): void {
     : [...hallazgosRevisados.value, id]
 }
 
-function formatearFecha(fecha: string): string {
+function formatearFechaRelativa(fecha: string): string {
+  const date = new Date(fecha)
+  const diff = Date.now() - date.getTime()
+  const hours = Math.floor(diff / 3600000)
+
+  if (hours < 1) return 'Hace un momento'
+  if (hours < 24) return `Hace ${hours}h`
+
+  const days = Math.floor(hours / 24)
+  if (days < 30) return `Hace ${days}d`
+
+  return date.toLocaleDateString('es-MX', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
+function formatearFechaCompleta(fecha: string): string {
   return new Date(fecha).toLocaleDateString('es-MX', {
+    year: 'numeric',
     month: 'short',
     day: 'numeric',
   })
@@ -106,7 +125,7 @@ function formatearFecha(fecha: string): string {
                 class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-base-content/60"
               >
                 <span>{{ hallazgo.funcion.nombre }}</span>
-                <span>{{ formatearFecha(hallazgo.fechaCreacion) }}</span>
+                <span>{{ formatearFechaRelativa(hallazgo.fechaCreacion) }}</span>
               </span>
             </span>
             <i
@@ -153,12 +172,12 @@ function formatearFecha(fecha: string): string {
           </p>
           <p class="mt-3 text-xs text-base-content/50">
             Creado por: {{ hallazgo.creadoPor.nombre }} {{ hallazgo.creadoPor.apellidoPaterno }} ·
-            {{ formatearFecha(hallazgo.fechaCreacion) }}
+            {{ formatearFechaCompleta(hallazgo.fechaCreacion) }}
           </p>
           <p class="mt-1 text-xs text-base-content/50">
             Modificado por: {{ hallazgo.modificadoPor.nombre }}
             {{ hallazgo.modificadoPor.apellidoPaterno }} ·
-            {{ formatearFecha(hallazgo.fechaModificacion) }}
+            {{ formatearFechaCompleta(hallazgo.fechaModificacion) }}
           </p>
         </div>
       </article>

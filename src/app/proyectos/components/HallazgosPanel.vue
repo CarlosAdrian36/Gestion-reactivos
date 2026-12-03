@@ -18,7 +18,16 @@ withDefaults(
 const hallazgosExpandidos = ref<Array<string | number>>([])
 
 function formatearFecha(fecha: string): string {
-  return new Date(fecha).toLocaleDateString('es-MX', {
+  const date = new Date(fecha)
+  const hours = Math.floor((Date.now() - date.getTime()) / 3600000)
+
+  if (hours < 1) return 'Hace un momento'
+  if (hours < 24) return `Hace ${hours}h`
+
+  const days = Math.floor(hours / 24)
+  if (days < 30) return `Hace ${days}d`
+
+  return date.toLocaleDateString('es-MX', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
