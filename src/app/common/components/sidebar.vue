@@ -172,6 +172,7 @@ watch(temaOscuro, (val) => {
             </div>
           </RouterLink>
         </li>
+        <li>Recursos</li>
       </ul>
 
       <div v-show="sidebar.isOpen" class="border-t border-primary/10 my-4 w-full"></div>
