@@ -37,6 +37,15 @@
 
   --color-primary-content: #e8f1fd;
 }
+@plugin "daisyui/theme" {
+  name: 'night';
+
+  --color-primary: #2563eb;
+
+  --color-primary-content: #e8f1fd;
+
+  --radius-box: 0.75rem;
+}
 
 .glass-modal {
   backdrop-filter: blur(16px) saturate(180%);

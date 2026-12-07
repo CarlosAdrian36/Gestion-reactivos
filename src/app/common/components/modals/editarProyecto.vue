@@ -48,6 +48,33 @@
   </div>
 
   <div class="pb-4">
+    <p class="text-sm font-semibold text-neutral-600 mb-2">Tipo de estructura</p>
+    <div class="w-full">
+      <select
+        v-model="tipoEstructuraId"
+        v-bind="tipoEstructuraIdAttrs"
+        class="select select-bordered w-full"
+        :class="{ 'select-error': errors.tipoEstructuraId }"
+        :disabled="isLoadingEstructuras"
+      >
+        <option value="" disabled>
+          {{ isLoadingEstructuras ? 'Cargando...' : 'Selecciona una opción' }}
+        </option>
+        <option
+          v-for="estructura in tiposEstructuras"
+          :key="estructura.tipoEstructuraId"
+          :value="String(estructura.tipoEstructuraId)"
+        >
+          {{ estructura.nombre }}
+        </option>
+      </select>
+      <p v-if="errors.tipoEstructuraId" class="text-error text-sm mt-1">
+        {{ errors.tipoEstructuraId }}
+      </p>
+    </div>
+  </div>
+
+  <div class="pb-4">
     <p class="text-sm font-semibold text-neutral-600 mb-2">Idiomas del proyecto</p>
     <div class="grid grid-cols-2 gap-3">
       <label
@@ -60,12 +87,7 @@
             : 'border-base-300 bg-base-200/50'
         "
       >
-        <input
-          v-model="seleccionados"
-          type="checkbox"
-          class="hidden"
-          :value="opcion.idiomaId"
-        />
+        <input v-model="seleccionados" type="checkbox" class="hidden" :value="opcion.idiomaId" />
         <img :src="opcion.bandera" :alt="opcion.descripcion" class="w-8 h-6 object-contain" />
         <span class="flex-1 text-sm font-semibold">{{ opcion.descripcion }}</span>
         <span
@@ -95,6 +117,7 @@ import { isAxiosError } from 'axios'
 
 import { updateProyectoAction } from '@/api/proyectos/actions/update-proyecto.action'
 import type { BancoProyecto } from '@/api/proyectos/interfaces/proyecto.interface'
+import { useTiposEstructuras } from '@/api/bancos/composable/useTiposEstructuras'
 import { useModalStore } from '@/common/modals/store/modal.store'
 
 import banderaUs from '@/assets/banderas/us.png'
@@ -106,6 +129,7 @@ const props = defineProps<{
 
 const modal = useModalStore()
 const queryClient = useQueryClient()
+const { data: tiposEstructuras, isLoading: isLoadingEstructuras } = useTiposEstructuras()
 
 interface OpcionIdioma {
   idiomaId: number
@@ -145,6 +169,7 @@ const proyectoSchema = z.object({
       message: 'El nombre no puede comenzar ni terminar con un punto.',
     }),
   descripcion: z.string().trim().optional(),
+  tipoEstructuraId: z.string().min(1, 'Selecciona un tipo de estructura'),
 })
 
 const { handleSubmit, errors, defineField, setFieldError } = useForm({
@@ -152,11 +177,15 @@ const { handleSubmit, errors, defineField, setFieldError } = useForm({
   initialValues: {
     nombre: props.proyecto.nombre,
     descripcion: props.proyecto.descripcion,
+    tipoEstructuraId: props.proyecto.tipoEstructura
+      ? String(props.proyecto.tipoEstructura.tipoEstructuraId)
+      : '',
   },
 })
 
 const [nombre, nombreAttrs] = defineField('nombre')
 const [descripcion, descripcionAttrs] = defineField('descripcion')
+const [tipoEstructuraId, tipoEstructuraIdAttrs] = defineField('tipoEstructuraId')
 
 const onSubmit = handleSubmit(async (values) => {
   const idiomasSeleccionados = opcionesIdiomas
@@ -167,6 +196,7 @@ const onSubmit = handleSubmit(async (values) => {
     await updateProyectoAction(props.proyecto.idProyecto, {
       nombre: values.nombre,
       descripcion: values.descripcion ?? '',
+      tipoEstructuraId: values.tipoEstructuraId,
       idiomas: idiomasSeleccionados,
     })
     toast.success('Proyecto actualizado correctamente')

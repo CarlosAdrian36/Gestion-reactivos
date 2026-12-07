@@ -155,8 +155,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
     return `${secs} segundo${secs !== 1 ? 's' : ''}`
   }
-  const esperarExtensionSesion = (): Promise<void> =>
-    extensionSessionPromise ?? Promise.resolve()
+  const esperarExtensionSesion = (): Promise<void> => extensionSessionPromise ?? Promise.resolve()
 
   const extenderSesion = async (): Promise<void> => {
     if (extensionSessionPromise) return extensionSessionPromise
@@ -253,8 +252,15 @@ export const useAuthStore = defineStore('auth', () => {
       () =>
         user.value?.roles.some(
           (rol) =>
+            rol.rolId === rolActivoId.value && rol.nombre.trim().toLowerCase() === 'administrador',
+        ) ?? false,
+    ),
+    esDocente: computed(
+      () =>
+        user.value?.roles.some(
+          (rol) =>
             rol.rolId === rolActivoId.value &&
-            rol.nombre.trim().toLowerCase() === 'administrador',
+            (rol.rolId === 3 || rol.nombre.trim().toLowerCase() === 'docente'),
         ) ?? false,
     ),
 

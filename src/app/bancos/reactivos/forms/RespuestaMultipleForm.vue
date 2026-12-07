@@ -4,9 +4,15 @@ import { useRoute } from 'vue-router'
 import { z } from 'zod'
 import { toast } from 'vue-sonner'
 import FroalaEditor from '@/components/FroalaEditor.vue'
-import { TIPO_REACTIVO, useGuardarReactivo, type OpcionForm } from '@/api/bancos/composable/useGuardarReactivo'
+import {
+  TIPO_REACTIVO,
+  useGuardarReactivo,
+  type OpcionForm,
+} from '@/api/bancos/composable/useGuardarReactivo'
 import type { Reactivo } from '@/api/bancos/interfaces/reactivo.interface'
 import type { Respuesta } from '@/api/bancos/interfaces/respuesta.interface'
+import CampoNumeroEstructura from './CampoNumeroEstructura.vue'
+import { useEstructuraProyecto } from '@/app/bancos/composable/useEstructuraProyecto'
 import { opcionConfig, preguntaConfig } from './froalaConfig'
 
 const props = defineProps<{
@@ -21,6 +27,8 @@ const { isGuardando, guardarTodo } = useGuardarReactivo(
   TIPO_REACTIVO.respuestaMultiple,
   props.reactivo?.idReactivo,
 )
+const { esProyecto, etiquetaEstructura } = useEstructuraProyecto()
+const numeroEstructura = ref(props.reactivo?.numeroEstructura ?? 1)
 
 const pregunta = ref(props.reactivo?.descripcion ?? '')
 const opciones = ref<OpcionForm[]>(
@@ -87,6 +95,7 @@ async function guardar() {
       correcta: o.correcta,
     })),
     props.respuestas?.map((r) => r.idRespuesta) ?? [],
+    numeroEstructura.value,
   )
 }
 </script>
@@ -99,6 +108,12 @@ async function guardar() {
       <label class="label font-semibold">Pregunta</label>
       <FroalaEditor v-model="pregunta" :config="preguntaConfig" />
     </div>
+
+    <CampoNumeroEstructura
+      v-if="esProyecto"
+      v-model:numero-estructura="numeroEstructura"
+      :etiqueta="etiquetaEstructura"
+    />
 
     <div>
       <div class="flex items-center justify-between mb-2">
@@ -116,13 +131,9 @@ async function guardar() {
         Las respuestas son opcionales; puedes agregarlas después.
       </p>
 
-      <div
-        v-for="(opcion, index) in opciones"
-        :key="index"
-        class="flex items-center gap-3 mb-2"
-      >
+      <div v-for="(opcion, index) in opciones" :key="index" class="flex items-center gap-3 mb-2">
         <label
-          class="btn btn-xs rounded-lg cursor-pointer select-none transition-colors shrink-0 min-w-20 justify-center"
+          class="btn btn-xs gap-1 rounded-lg cursor-pointer select-none transition-colors shrink-0 min-w-20 justify-center"
           :class="
             opcion.correcta
               ? 'btn-success text-success-content border-success'
@@ -130,6 +141,11 @@ async function guardar() {
           "
         >
           <input v-model="opcion.correcta" type="checkbox" class="hidden" />
+          <i
+            class="fa-regular"
+            :class="opcion.correcta ? 'fa-circle-check' : 'fa-circle'"
+            aria-hidden="true"
+          ></i>
           Correcta
         </label>
         <div class="flex-1 min-w-0">
@@ -155,11 +171,7 @@ async function guardar() {
     </div>
 
     <div class="flex gap-3 pt-4">
-      <button
-        class="btn btn-primary"
-        :disabled="isGuardando || !pregunta.trim()"
-        @click="guardar"
-      >
+      <button class="btn btn-primary" :disabled="isGuardando || !pregunta.trim()" @click="guardar">
         <span v-if="isGuardando" class="loading loading-spinner"></span>
         {{ isGuardando ? 'Guardando...' : 'Guardar' }}
       </button>

@@ -18,7 +18,16 @@ withDefaults(
 const hallazgosExpandidos = ref<Array<string | number>>([])
 
 function formatearFecha(fecha: string): string {
-  return new Date(fecha).toLocaleDateString('es-MX', {
+  const date = new Date(fecha)
+  const hours = Math.floor((Date.now() - date.getTime()) / 3600000)
+
+  if (hours < 1) return 'Hace un momento'
+  if (hours < 24) return `Hace ${hours}h`
+
+  const days = Math.floor(hours / 24)
+  if (days < 30) return `Hace ${days}d`
+
+  return date.toLocaleDateString('es-MX', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -126,7 +135,7 @@ function clasesFuncion(nombre: string): string {
             >
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-user"></i>
-                {{ hallazgo.propietario.nombre }} {{ hallazgo.propietario.apellidoPaterno }}
+                {{ hallazgo.creadoPor.nombre }} {{ hallazgo.creadoPor.apellidoPaterno }}
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <i class="fa-regular fa-calendar"></i>
@@ -167,6 +176,10 @@ function clasesFuncion(nombre: string): string {
             class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-base-content/50"
           >
             <span>Reactivo: {{ hallazgo.idReactivo }}</span>
+            <span>
+              Modificado por: {{ hallazgo.modificadoPor.nombre }}
+              {{ hallazgo.modificadoPor.apellidoPaterno }}
+            </span>
             <span>Actualizado: {{ formatearFecha(hallazgo.fechaModificacion) }}</span>
           </div>
         </div>

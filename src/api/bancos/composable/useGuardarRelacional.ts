@@ -17,6 +17,7 @@ import { TIPO_REACTIVO } from './useTiposReactivo'
 export interface ReactivoRelacionalForm {
   idReactivo?: string
   descripcion: string
+  numeroEstructura: number
   respuestas: RespuestaRelacionalForm[]
 }
 
@@ -59,6 +60,7 @@ export function useGuardarRelacional(bancoId: string, grupoId?: number) {
         nivelCognitivoId: 1,
         subTemaId: 1,
         tipoReactivoId: TIPO_REACTIVO.relacional,
+        numeroEstructura: reactivo.numeroEstructura,
         descripcion: reactivo.descripcion,
         idGrupo: nuevoGrupoId,
       })
@@ -83,9 +85,7 @@ export function useGuardarRelacional(bancoId: string, grupoId?: number) {
   ) {
     await actualizarInstruccionGrupoAction(bancoId, idGrupo, { descripcion: instruccion })
 
-    const idsConservados = reactivos
-      .filter((r) => r.idReactivo)
-      .map((r) => r.idReactivo as string)
+    const idsConservados = reactivos.filter((r) => r.idReactivo).map((r) => r.idReactivo as string)
     const idsEliminar = idsReactivoActuales.filter((id) => !idsConservados.includes(id))
 
     for (const id of idsEliminar) {
@@ -102,6 +102,7 @@ export function useGuardarRelacional(bancoId: string, grupoId?: number) {
         await actualizarReactivoAction(bancoId, reactivo.idReactivo, {
           tipoReactivoId: TIPO_REACTIVO.relacional,
           descripcion: reactivo.descripcion,
+          numeroEstructura: reactivo.numeroEstructura,
         })
         idReactivo = reactivo.idReactivo
       } else {
@@ -110,6 +111,7 @@ export function useGuardarRelacional(bancoId: string, grupoId?: number) {
           nivelCognitivoId: 1,
           subTemaId: 1,
           tipoReactivoId: TIPO_REACTIVO.relacional,
+          numeroEstructura: reactivo.numeroEstructura,
           descripcion: reactivo.descripcion,
           idGrupo,
         })
@@ -177,7 +179,9 @@ export function useGuardarRelacional(bancoId: string, grupoId?: number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reactivos', bancoId] })
       queryClient.invalidateQueries({ queryKey: ['instruccionesGrupos', bancoId] })
-      toast.success(esEdicion.value ? 'Grupo actualizado correctamente' : 'Grupo creado correctamente')
+      toast.success(
+        esEdicion.value ? 'Grupo actualizado correctamente' : 'Grupo creado correctamente',
+      )
       volverALista()
     },
     onError: (error) => {

@@ -126,6 +126,9 @@ function irAReactivos(): void {
                 >
                   Proyecto
                 </span>
+                <span v-if="proyecto.tipoEstructura?.nombre" class="badge badge-info">
+                  {{ proyecto.tipoEstructura.nombre }}
+                </span>
               </div>
 
               <p

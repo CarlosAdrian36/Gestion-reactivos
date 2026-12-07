@@ -188,17 +188,14 @@ const moverBanco = async (carpetaId: string, bancoId: string) => {
     <!-- TABLA -->
     <DataTable
       v-if="!isMobile"
-      container-class="app-card border border-base-300 bg-base-100 overflow-visible"
+      container-class="rounded-box border border-base-300 bg-base-100 overflow-visible"
       :data="data"
       :columns="columnas"
       :is-loading="isLoading"
       @row-click="irADetalle"
     >
       <template #cell-tipo="{ row }">
-        <div
-          class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto"
-          :class="itemClass(row)"
-        >
+        <div class="w-10 h-10 flex items-center justify-center mx-auto" :class="itemClass(row)">
           <i
             :class="{
               'fa-regular fa-folder text-warning text-lg': row.tipo === 'carpeta',
@@ -286,12 +283,7 @@ const moverBanco = async (carpetaId: string, bancoId: string) => {
 
       <template #cell-acciones="{ row }">
         <div class="dropdown dropdown-left" @click.stop>
-          <div
-            tabindex="0"
-            role="button"
-            class="btn btn-ghost btn-sm btn-circle"
-            @click.stop
-          >
+          <div tabindex="0" role="button" class="btn btn-ghost btn-sm btn-circle" @click.stop>
             <i class="fa-regular fa-ellipsis-vertical"></i>
           </div>
 
@@ -382,9 +374,7 @@ const moverBanco = async (carpetaId: string, bancoId: string) => {
 
       <template #empty>
         <div class="flex flex-col items-center py-16">
-          <div
-            class="w-20 h-20 rounded-full bg-base-200 flex items-center justify-center mb-4"
-          >
+          <div class="w-20 h-20 rounded-full bg-base-200 flex items-center justify-center mb-4">
             <i class="fa-regular fa-folder-open text-4xl text-base-content/40"></i>
           </div>
 

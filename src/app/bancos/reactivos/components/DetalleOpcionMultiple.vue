@@ -44,7 +44,12 @@ const respuestasOrdenadas = computed(() =>
               r.esCorrecta ? 'bg-success text-success-content' : 'bg-base-300 text-base-content/60'
             "
           >
-            {{ r.esCorrecta ? '✓' : String.fromCharCode(65 + i) }}
+            <i
+              v-if="r.esCorrecta"
+              class="fa-regular fa-circle-check text-sm"
+              aria-hidden="true"
+            ></i>
+            <template v-else>{{ String.fromCharCode(65 + i) }}</template>
           </span>
           <div
             class="fr-view min-w-0 flex-1 text-sm text-base-content leading-relaxed [&_p]:m-0"

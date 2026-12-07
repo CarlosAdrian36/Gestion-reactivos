@@ -39,7 +39,11 @@ const respuestasOrdenadas = computed(() =>
               : 'border-base-300 bg-base-200/50 text-base-content/70'
           "
         >
-          <i :class="r.esCorrecta ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'"></i>
+          <i
+            class="fa-regular"
+            :class="r.esCorrecta ? 'fa-circle-check' : 'fa-circle'"
+            aria-hidden="true"
+          ></i>
           <span class="font-semibold">{{ r.respuesta }}</span>
         </div>
       </div>

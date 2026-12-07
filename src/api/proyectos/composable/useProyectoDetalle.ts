@@ -13,5 +13,6 @@ export const useProyectoDetalle = (
     queryKey: computed(() => ['proyecto', proyectoId.value] as const),
     queryFn: () => getProyectoDetalleAction(proyectoId.value),
     enabled: queryEnabled,
+    staleTime: 1000 * 60,
   })
 }

@@ -59,6 +59,7 @@ export const bancoRoutes: RouteRecordRaw[] = [
       sidebar: 'reactivos',
       contexto: 'proyectos',
       requiereOrganizacionProyectos: true,
+      requiereElaboradorProyecto: true,
     },
   },
   {
@@ -69,6 +70,17 @@ export const bancoRoutes: RouteRecordRaw[] = [
       sidebar: 'reactivos',
       contexto: 'proyectos',
       requiereOrganizacionProyectos: true,
+      requiereElaboradorProyecto: true,
     },
+  },
+  {
+    path: '404',
+    name: 'notFound',
+    component: () => import('@/app/views/notFound.vue'),
+    meta: { sidebar: 'default' },
+  },
+  {
+    path: ':pathMatch(.*)*',
+    redirect: { name: 'notFound' },
   },
 ]

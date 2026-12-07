@@ -22,5 +22,5 @@ watch(
 </script>
 
 <template>
-  <ProyectoReactivoDetalle :key="proyectoId" :proyecto-id="proyectoId" />
+  <ProyectoReactivoDetalle :key="proyectoId" :proyecto-id="proyectoId" :proyecto="proyecto" />
 </template>

@@ -12,6 +12,8 @@ import {
 import { useInstruccionesGrupos } from '@/api/bancos/composable/useInstruccionesGrupos'
 import { useReactivos } from '@/api/bancos/composable/useReactivos'
 import { getRespuestasAction } from '@/api/bancos/actions/get-respuestas.action'
+import CampoNumeroEstructura from './CampoNumeroEstructura.vue'
+import { useEstructuraProyecto } from '@/app/bancos/composable/useEstructuraProyecto'
 import { opcionConfig, preguntaConfig } from './froalaConfig'
 
 const props = defineProps<{
@@ -21,6 +23,8 @@ const props = defineProps<{
 const route = useRoute()
 const bancoId = route.params.id as string
 const { isGuardando, guardarGrupo } = useGuardarRelacional(bancoId, props.grupoId)
+const { esProyecto, etiquetaEstructura } = useEstructuraProyecto()
+const numeroEstructura = ref(1)
 
 const cargandoGrupo = ref(false)
 const instruccion = ref('')
@@ -39,7 +43,7 @@ const reactivoSchema = z.object({
     .refine(
       (respuestas) => respuestas.length === 0 || respuestas.some((respuesta) => respuesta.correcta),
       {
-      message: 'Debe haber exactamente 1 respuesta correcta',
+        message: 'Debe haber exactamente 1 respuesta correcta',
         path: [],
       },
     ),
@@ -51,8 +55,8 @@ const erroresRespuesta = ref<Record<number, string[]>>({})
 onMounted(async () => {
   if (!props.grupoId) {
     reactivos.value = [
-      { descripcion: '', respuestas: [{ texto: '', correcta: true }] },
-      { descripcion: '', respuestas: [{ texto: '', correcta: true }] },
+      { descripcion: '', numeroEstructura: 1, respuestas: [{ texto: '', correcta: true }] },
+      { descripcion: '', numeroEstructura: 1, respuestas: [{ texto: '', correcta: true }] },
     ]
     return
   }
@@ -91,6 +95,7 @@ onMounted(async () => {
       reactivosCargados.push({
         idReactivo: reactivo.idReactivo,
         descripcion: reactivo.descripcion,
+        numeroEstructura: reactivo.numeroEstructura,
         respuestas: respuestasOrdenadas,
       })
     }
@@ -99,14 +104,14 @@ onMounted(async () => {
       reactivosCargados.length > 0
         ? reactivosCargados
         : [
-            { descripcion: '', respuestas: [{ texto: '', correcta: true }] },
-            { descripcion: '', respuestas: [{ texto: '', correcta: true }] },
+            { descripcion: '', numeroEstructura: 1, respuestas: [{ texto: '', correcta: true }] },
+            { descripcion: '', numeroEstructura: 1, respuestas: [{ texto: '', correcta: true }] },
           ]
   } catch {
     toast.error('Error al cargar los datos del grupo')
     reactivos.value = [
-      { descripcion: '', respuestas: [{ texto: '', correcta: true }] },
-      { descripcion: '', respuestas: [{ texto: '', correcta: true }] },
+      { descripcion: '', numeroEstructura: 1, respuestas: [{ texto: '', correcta: true }] },
+      { descripcion: '', numeroEstructura: 1, respuestas: [{ texto: '', correcta: true }] },
     ]
   } finally {
     cargandoGrupo.value = false
@@ -125,6 +130,7 @@ function agregarReactivo() {
   if (reactivos.value.length < 26) {
     reactivos.value.push({
       descripcion: '',
+      numeroEstructura: 1,
       respuestas: [{ texto: '', correcta: true }],
     })
   }
@@ -214,6 +220,7 @@ async function guardarForm() {
     reactivos.value.map((r) => ({
       idReactivo: r.idReactivo,
       descripcion: r.descripcion,
+      numeroEstructura: numeroEstructura.value,
       respuestas: r.respuestas
         .filter((respuesta) => respuesta.texto.trim().length > 0)
         .map((resp) => ({
@@ -247,6 +254,12 @@ async function guardarForm() {
           }"
         />
       </div>
+
+      <CampoNumeroEstructura
+        v-if="esProyecto"
+        v-model:numero-estructura="numeroEstructura"
+        :etiqueta="etiquetaEstructura"
+      />
 
       <div>
         <div class="flex items-center justify-between mb-2">
@@ -311,9 +324,9 @@ async function guardarForm() {
                         @click="seleccionarCorrecta(rIndex, respIndex)"
                       >
                         <i
-                          :class="
-                            respuesta.correcta ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'
-                          "
+                          class="fa-regular"
+                          :class="respuesta.correcta ? 'fa-circle-check' : 'fa-circle'"
+                          aria-hidden="true"
                         ></i>
                         {{ respuesta.correcta ? 'Correcta' : 'Correcta' }}
                       </button>

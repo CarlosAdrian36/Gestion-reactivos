@@ -6,6 +6,8 @@ import FroalaEditor from '@/components/FroalaEditor.vue'
 import { TIPO_REACTIVO, useGuardarReactivo } from '@/api/bancos/composable/useGuardarReactivo'
 import type { Reactivo } from '@/api/bancos/interfaces/reactivo.interface'
 import type { Respuesta } from '@/api/bancos/interfaces/respuesta.interface'
+import CampoNumeroEstructura from './CampoNumeroEstructura.vue'
+import { useEstructuraProyecto } from '@/app/bancos/composable/useEstructuraProyecto'
 import { preguntaConfig } from './froalaConfig'
 
 const props = defineProps<{
@@ -20,6 +22,8 @@ const { isGuardando, guardarTodo } = useGuardarReactivo(
   TIPO_REACTIVO.verdaderoFalso,
   props.reactivo?.idReactivo,
 )
+const { esProyecto, etiquetaEstructura } = useEstructuraProyecto()
+const numeroEstructura = ref(props.reactivo?.numeroEstructura ?? 1)
 
 const pregunta = ref(props.reactivo?.descripcion ?? '')
 
@@ -44,14 +48,24 @@ async function guardarTodoForm() {
     (r) => r.respuesta.trim().toLowerCase() === 'falso',
   )?.idRespuesta
   const sinRespuestasExistentes = !props.respuestas?.length
-  const opciones = respuestaCorrecta.value === null && sinRespuestasExistentes
-    ? []
-    : [
-        { idRespuesta: idVerdadero, texto: 'Verdadero', correcta: respuestaCorrecta.value === true },
-        { idRespuesta: idFalso, texto: 'Falso', correcta: respuestaCorrecta.value === false },
-      ]
+  const opciones =
+    respuestaCorrecta.value === null && sinRespuestasExistentes
+      ? []
+      : [
+          {
+            idRespuesta: idVerdadero,
+            texto: 'Verdadero',
+            correcta: respuestaCorrecta.value === true,
+          },
+          { idRespuesta: idFalso, texto: 'Falso', correcta: respuestaCorrecta.value === false },
+        ]
 
-  await guardarTodo(pregunta.value, opciones, props.respuestas?.map((r) => r.idRespuesta) ?? [])
+  await guardarTodo(
+    pregunta.value,
+    opciones,
+    props.respuestas?.map((r) => r.idRespuesta) ?? [],
+    numeroEstructura.value,
+  )
 }
 </script>
 
@@ -64,12 +78,22 @@ async function guardarTodoForm() {
       <FroalaEditor v-model="pregunta" :config="preguntaConfig" />
     </div>
 
+    <CampoNumeroEstructura
+      v-if="esProyecto"
+      v-model:numero-estructura="numeroEstructura"
+      :etiqueta="etiquetaEstructura"
+    />
+
     <div>
       <label class="label font-semibold">Respuesta correcta</label>
       <div class="flex gap-4">
         <label
           class="flex items-center gap-2 px-6 py-3 rounded-xl border cursor-pointer transition-all"
-          :class="respuestaCorrecta === true ? 'border-success bg-success/10 text-success' : 'border-base-300'"
+          :class="
+            respuestaCorrecta === true
+              ? 'border-success bg-success/10 text-success'
+              : 'border-base-300'
+          "
         >
           <input
             type="radio"
@@ -81,7 +105,9 @@ async function guardarTodoForm() {
         </label>
         <label
           class="flex items-center gap-2 px-6 py-3 rounded-xl border cursor-pointer transition-all"
-          :class="respuestaCorrecta === false ? 'border-error bg-error/10 text-error' : 'border-base-300'"
+          :class="
+            respuestaCorrecta === false ? 'border-error bg-error/10 text-error' : 'border-base-300'
+          "
         >
           <input
             type="radio"
