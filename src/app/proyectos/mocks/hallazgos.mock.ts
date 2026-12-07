@@ -9,7 +9,7 @@ export const hallazgosMock: Hallazgo[] = [
     nombre: 'Revisar consistencia de la respuesta',
     descripcion:
       'La respuesta marcada como correcta no coincide con la explicación del reactivo. Revisar el contenido y confirmar la opción antes de continuar con la revisión.',
-    fechaCreacion: '2026-10-27T15:20:00.000Z',
+    fechaCreacion: '2026-12-02T15:20:00.000Z',
     fechaModificacion: '2026-10-28T09:45:00.000Z',
     creadoPor: {
       idCuenta: 'cuenta-mock-1',
