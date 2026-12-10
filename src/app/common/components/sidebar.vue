@@ -20,6 +20,8 @@ const isUsuariosActive = computed(() => route.path.startsWith('/usuarios'))
 
 const isProyectosActive = computed(() => route.path.startsWith('/proyectos'))
 
+const isRecursosActive = computed(() => route.path.startsWith('/recursos'))
+
 function cerrarSesion() {
   modal.openModal(CerrarSesion, {}, [
     { label: 'Cancelar', variant: 'outline' },
@@ -165,10 +167,10 @@ watch(temaOscuro, (val) => {
           </RouterLink>
         </li>
         <li v-if="authStore.esOrganizacionProyectos">
-          <RouterLink v-slot="{ navigate }" :to="{ name: 'proyectos' }">
+          <RouterLink v-slot="{ navigate }" :to="{ name: 'recursos' }">
             <div class="relative">
               <div
-                v-if="isProyectosActive"
+                v-if="isRecursosActive"
                 class="absolute left-0 top-2 bottom-2 w-1 bg-primary rounded-r-full"
               ></div>
               <a
@@ -178,13 +180,13 @@ watch(temaOscuro, (val) => {
                   sidebar.isOpen
                     ? 'gap-3 px-3 py-2.5 text-sm'
                     : 'gap-0 p-2.5 justify-center text-xl',
-                  isProyectosActive
+                  isRecursosActive
                     ? 'bg-primary/5 border-primary/20 text-primary'
                     : 'border-transparent text-(--color-texto) hover:bg-base-200',
                 ]"
-                :title="!sidebar.isOpen ? 'Proyectos' : undefined"
+                :title="!sidebar.isOpen ? 'Recursos' : undefined"
               >
-                <i class="fa-regular fa-chart-network text-xl"></i>
+                <i class="fa-regular fa-book-bookmark"></i>
                 <span v-show="sidebar.isOpen">Recursos</span>
               </a>
             </div>
