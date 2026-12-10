@@ -31,7 +31,9 @@ const { data, isLoading } = useQuery({
 })
 
 const itemClass = (item: ItemUnificado) => {
-  return item.tipo === 'banco' ? ' bg-primary/10' : 'bg-warning/10'
+  return item.tipo === 'banco'
+    ? ' bg-primary/10 border border-primary/20'
+    : 'bg-warning/10 border border-warning/20'
 }
 const isMobile = useMediaQuery('(max-width: 768px)')
 
@@ -195,7 +197,10 @@ const moverBanco = async (carpetaId: string, bancoId: string) => {
       @row-click="irADetalle"
     >
       <template #cell-tipo="{ row }">
-        <div class="w-10 h-10 flex items-center justify-center mx-auto" :class="itemClass(row)">
+        <div
+          class="w-10 h-10 flex items-center justify-center mx-auto rounded-box border"
+          :class="itemClass(row)"
+        >
           <i
             :class="{
               'fa-regular fa-folder text-warning text-lg': row.tipo === 'carpeta',
