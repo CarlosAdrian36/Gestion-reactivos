@@ -111,13 +111,13 @@ function abrirModalAgregarRecurso() {
         :columns="columnas"
         :is-loading="isLoading"
         placeholder="Buscar recurso..."
-        container-class="rounded-2xl border border-slate-200/80 bg-base-100 shadow-sm overflow-visible"
+        container-class=" rounded-box  bg-base-100 shadow-sm overflow-visible"
         table-class="table table-fixed w-full min-w-[980px] block overflow-x-auto whitespace-nowrap"
         row-class="group border-b border-slate-100 transition-colors hover:bg-slate-50/80"
       >
         <template #cell-archivo="{ row }">
           <div
-            class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto bg-blue-50 border border-blue-100 text-primary"
+            class="w-10 h-10 rounded-box flex items-center justify-center mx-auto bg-blue-50 border border-blue-100 text-primary"
           >
             <i :class="iconoExtension(row.extension)"></i>
           </div>

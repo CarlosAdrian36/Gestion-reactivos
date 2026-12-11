@@ -92,17 +92,11 @@ function getRowClass(row: T): string {
 
 <template>
   <div :class="containerClass">
-    <div
-      class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border-b border-base-300"
-    >
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4">
       <label class="input input-bordered flex items-center gap-2 w-full sm:max-w-xs min-w-0">
         <i class="fa-regular fa-magnifying-glass text-base-content/40 text-sm"></i>
         <input v-model="busqueda" type="text" class="grow" :placeholder="placeholder" />
-        <button
-          v-if="busqueda"
-          class="btn btn-ghost btn-xs btn-circle"
-          @click="busqueda = ''"
-        >
+        <button v-if="busqueda" class="btn btn-ghost btn-xs btn-circle" @click="busqueda = ''">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </label>
@@ -158,11 +152,7 @@ function getRowClass(row: T): string {
               :key="cell.id"
               :class="cell.column.columnDef.meta?.tdClass"
             >
-              <slot
-                :name="`cell-${cell.column.id}`"
-                :row="row.original"
-                :value="cell.getValue()"
-              >
+              <slot :name="`cell-${cell.column.id}`" :row="row.original" :value="cell.getValue()">
                 <FlexRender v-if="cell.column.columnDef.cell" :cell="cell" />
                 <template v-else>{{ cell.getValue() }}</template>
               </slot>

@@ -135,9 +135,7 @@ function esEstadoCompletado(estado: string): boolean {
 
 function getFaseVigente(proyecto: BancoProyecto) {
   const fasesNoFinalizadas = proyecto.fases.filter(
-    (fase) =>
-      normalizarTexto(fase.nombre) !== 'finalizado' &&
-      !esEstadoCompletado(fase.estado),
+    (fase) => normalizarTexto(fase.nombre) !== 'finalizado' && !esEstadoCompletado(fase.estado),
   )
 
   return (
@@ -193,7 +191,7 @@ function getClaseFila(proyecto: BancoProyecto): string {
       :data="proyectos"
       :columns="columnas"
       :is-loading="isLoading"
-      container-class="rounded-2xl border border-slate-200/80 bg-base-100 shadow-sm overflow-visible"
+      container-class=" rounded-box  bg-base-100 shadow-sm overflow-visible"
       table-class="table table-fixed w-full min-w-[980px] block overflow-x-auto whitespace-nowrap"
       :row-class="getClaseFila"
       @row-click="goToItem"

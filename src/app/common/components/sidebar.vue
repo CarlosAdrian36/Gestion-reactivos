@@ -72,7 +72,7 @@ watch(temaOscuro, (val) => {
               <a
                 @click="navigate"
                 :class="[
-                  'flex items-center transition-colors rounded-lg font-medium border',
+                  'flex items-center transition-colors rounded-box font-medium border',
                   sidebar.isOpen
                     ? 'gap-3 px-3 py-2.5 text-sm'
                     : 'gap-0 p-2.5 justify-center text-xl',
@@ -186,7 +186,7 @@ watch(temaOscuro, (val) => {
                 ]"
                 :title="!sidebar.isOpen ? 'Recursos' : undefined"
               >
-                <i class="fa-regular fa-book-bookmark"></i>
+                <i class="fa-regular fa-book-bookmark text-xl"></i>
                 <span v-show="sidebar.isOpen">Recursos</span>
               </a>
             </div>
