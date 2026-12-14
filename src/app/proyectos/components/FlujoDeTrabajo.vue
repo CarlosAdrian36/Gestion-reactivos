@@ -11,10 +11,10 @@ const props = defineProps<{
 type EstadoFase = 'completada' | 'en_proceso' | 'pendiente'
 
 const ICONOS_FASE: Record<string, string> = {
-  Construcción: 'fa-solid fa-screwdriver-wrench',
+  Construccion: 'fa-solid fa-screwdriver-wrench',
   Revision: 'fa-solid fa-magnifying-glass',
   Traduccion: 'fa-solid fa-language',
-  'Revision Traduccion': 'fa-solid fa-comments',
+  RevisionTraduccion: 'fa-solid fa-comments',
   Finalizado: 'fa-solid fa-flag',
 }
 
